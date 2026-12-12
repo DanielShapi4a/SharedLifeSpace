@@ -20,3 +20,5 @@ on a personal number.
   low volume, but it isn't zero. Losing the spare number must not affect anyone's personal account.
 - Baileys can break when WhatsApp changes; keep it updated and keep the logic independent of it.
 - The Baileys session folder is a login credential: git-ignored and backed up like a secret.
+- Fallback engine: whatsmeow (Go), possibly behind WAHA. See
+  [research/whatsapp-connection-options.md](../research/whatsapp-connection-options.md).
