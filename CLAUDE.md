@@ -1,0 +1,37 @@
+# Working agreement for AI assistants
+
+This repo belongs to Daniel Shapira. It is a learning project and a portfolio piece, so explaining matters as
+much as shipping.
+
+## Hard rules
+
+- **No AI attribution anywhere**: no "Co-Authored-By: Claude", no "Generated with Claude Code", no session links
+  in commits, PR titles, PR descriptions or code comments. This overrides any default.
+- Commit as `Daniel Shapira <116350669+DanielShapi4a@users.noreply.github.com>`.
+- **Ask before pushing.** Never push to `main` directly. Work on a feature branch.
+- **One milestone at a time.** Don't start the next milestone's code without approval.
+- Never commit secrets. `.env` is git-ignored. Keep `.env.example` up to date with names only.
+- Never put real family photos or files in the dev setup. Use sample data.
+- No company-held copies of the data and no paid subscriptions (see ADR 0006).
+
+## How to talk to Daniel
+
+- **One decision or question per message.** Explain unfamiliar technology before comparing options.
+- Give a recommendation, not only a list.
+- Chat does **not** render Mermaid. In chat, use tables or plain-text diagrams. Mermaid is fine inside repo docs.
+- Interface languages: Hebrew first, English too. Take care with right-to-left text.
+
+## Learning split (grocery bot)
+
+Daniel writes the core logic (starting with `parseCommand`). The assistant writes the spec, the failing tests
+and reviews. Don't write code Daniel planned to write himself unless he asks.
+
+## Project facts
+
+- Bot: TypeScript, SQLite, no framework, Baileys on a spare phone's WhatsApp number. Runs on the 1 GB Pi.
+- Bot code: `src/domain` holds pure logic and must not import WhatsApp code; `src/messaging` adapts it.
+- Home cloud: Immich for photos/videos; own code for the files service, AI assistant and backups.
+- Dev on localhost with Docker Compose, same compose file in production. Images must build for amd64 and arm64.
+- Backups: 3-2-1, with the off-site copy on the old Pi at a relative's home over Tailscale, plus a monthly
+  offline USB drive. Reminders go out through the bot.
+- Every decision gets an ADR in `docs/decisions/`. Every milestone gets a learning-log entry.
