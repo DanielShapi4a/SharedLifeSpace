@@ -119,3 +119,45 @@ between `applyCommand`'s result and the database: `added` → `addItems`, `remov
 6. `clearItems` returns how many rows it deleted. (`run()` tells you: look at its `changes` field.)
 
 Useful docs: [node:sqlite](https://nodejs.org/api/sqlite.html) — `prepare`, `all`, `run`, `exec`.
+
+---
+
+# Replies: `src/domain/formatReply.ts`
+
+`formatReply(listResult)` turns what happened into the message the bot sends. The words themselves live in
+`src/domain/replyTexts.ts` (style guide §5.2); `formatReply` only picks and fills them.
+
+## `fillPlaceholders(template, values)`
+
+The one helper that fills `{name}` placeholders (style guide §5.3, never string concatenation).
+
+1. Every `{name}` in the template is replaced by `values[name]`.
+2. A `{name}` with no value is a bug: **throw** an `Error` that names the placeholder.
+3. Unused values are fine. A template with no placeholders comes back unchanged.
+4. One pass only: a value that itself contains `{something}` is inserted as is, never filled again.
+
+## Message shapes
+
+| `listResult` | Lines (in order) |
+|---|---|
+| `added` | `added` if anything was added · `alreadyOnList` if anything was already there |
+| `removed` | `removed` if anything was removed · `notOnList` if anything wasn't on the list |
+| `list`, empty | `listEmpty` |
+| `list`, not empty | `listHeader` with `{count}`, then one `listItem` line per item, in list order |
+| `cleared` | count 0 → `clearedNone` · 1 → `clearedOne` · more → `clearedMany` with `{count}` |
+| `help` | `help` |
+
+`{items}` is the item names joined with `", "`. Lines are joined with `"\n"`. Texts come from
+`REPLY_TEXTS[listResult.lang]`.
+
+## Right-to-left: why the invisible characters
+
+WhatsApp guesses each line's direction from its first letter. Mixed Hebrew and English on one line, or a line
+that starts with an emoji or a number, can come out scrambled (`:נוסף ✅ milk`). Two Unicode marks fix it:
+
+1. **Isolate every item name:** wrap it in FSI `⁨` … PDI `⁩`. The item keeps its own direction and
+   can't flip the punctuation around it. In both languages.
+2. **Hebrew replies start every line with RLM `‏`**, so the line is right-to-left even when it starts with
+   an emoji. English replies get no line mark.
+
+The tests build expected strings with `isolate(...)` and `RLM` so they stay readable.
