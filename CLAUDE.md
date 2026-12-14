@@ -12,7 +12,7 @@ much as shipping.
 - **One milestone at a time.** Don't start the next milestone's code without approval.
 - **Review every big milestone.** Before calling a milestone done, run Daniel's `pr-review` skill
   (`.claude/skills/pr-review/`, his code standards and best practices) on its changes, fix what it finds, and
-  report the result to him. Until that skill is in the repo, use `/code-review` and say so.
+  report the result to him.
 - Never commit secrets. `.env` is git-ignored. Keep `.env.example` up to date with names only.
 - Never put real family photos or files in the dev setup. Use sample data.
 - No company-held copies of the data and no paid subscriptions (see ADR 0006).
