@@ -10,8 +10,9 @@ much as shipping.
 - Commit as `Daniel Shapira <116350669+DanielShapi4a@users.noreply.github.com>`.
 - **Ask before pushing.** Never push to `main` directly. Work on a feature branch.
 - **One milestone at a time.** Don't start the next milestone's code without approval.
-- **Review every big milestone.** Before calling a milestone done, run the `/code-review` skill on its changes,
-  fix what it finds, and report the result to Daniel.
+- **Review every big milestone.** Before calling a milestone done, run Daniel's `pr-review` skill
+  (`.claude/skills/pr-review/`, his code standards and best practices) on its changes, fix what it finds, and
+  report the result to him. Until that skill is in the repo, use `/code-review` and say so.
 - Never commit secrets. `.env` is git-ignored. Keep `.env.example` up to date with names only.
 - Never put real family photos or files in the dev setup. Use sample data.
 - No company-held copies of the data and no paid subscriptions (see ADR 0006).
@@ -36,7 +37,8 @@ Later: Daniel writes the second CI workflow (Docker image build, A3).
 ## Project facts
 
 - Bot: TypeScript, SQLite, no framework, Baileys on a spare phone's WhatsApp number. Runs on the 1 GB Pi.
-- Bot code: `src/domain` holds pure logic and must not import WhatsApp code; `src/messaging` adapts it.
+- Bot code: `src/domain` holds pure logic and must not import WhatsApp code; `src/messaging` adapts it;
+  `src/storage` holds SQLite (Node's built-in `node:sqlite`, ADR 0009).
 - Home cloud: Immich for photos/videos; own code for the files service, AI assistant and backups.
 - Dev on localhost with Docker Compose, same compose file in production. Images must build for amd64 and arm64.
 - Backups: 3-2-1, with the off-site copy on the old Pi at a relative's home over Tailscale, plus a monthly

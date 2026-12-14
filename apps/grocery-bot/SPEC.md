@@ -86,3 +86,34 @@ describing what happened, so the reply can say "added milk, eggs were already th
 ## Out of scope for A1
 
 - Quantities (`2 milk`), "did you mean...?" spelling suggestions, and Hebrew spelling variants (חלב / חלב 3%).
+
+---
+
+# Storage: `src/storage/itemStore.ts`
+
+Four functions that read and write the `items` table (created in `src/storage/db.ts`). They are the bridge
+between `applyCommand`'s result and the database: `added` → `addItems`, `removed` → `removeItems`, and so on.
+
+## The table
+
+| Column | Type | Meaning |
+|---|---|---|
+| `id` | INTEGER, auto-increment | Also gives the order: a lower id was added earlier |
+| `chat_id` | TEXT | Which WhatsApp group the item belongs to |
+| `name` | TEXT | The item, spelled as stored |
+| `created_at` | TEXT | Filled in automatically |
+
+## Rules
+
+1. **Always use `?` placeholders** (`db.prepare('... WHERE chat_id = ?').all(chatId)`). Never build SQL by
+   gluing strings together: a family member typing `'; DROP TABLE items; --` must just get a strange grocery
+   item. This is called **SQL injection**, and there's a test for it.
+2. **One chat at a time.** Every query filters by `chat_id`.
+3. **Order:** `getItems` returns oldest first (`ORDER BY id`).
+4. **Exact matching:** `removeItems` removes rows whose name is exactly equal. Deciding that `Milk` and `milk`
+   are the same item is `applyCommand`'s job, which is why `removed` reports names spelled as on the list.
+5. **All or nothing:** `addItems` and `removeItems` with several names run in one **transaction**
+   (`BEGIN` … `COMMIT`, or `ROLLBACK` on error), so a failure halfway leaves the list unchanged.
+6. `clearItems` returns how many rows it deleted. (`run()` tells you: look at its `changes` field.)
+
+Useful docs: [node:sqlite](https://nodejs.org/api/sqlite.html) — `prepare`, `all`, `run`, `exec`.
