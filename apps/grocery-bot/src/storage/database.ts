@@ -19,7 +19,7 @@ export const SCHEMA_VERSION = MIGRATIONS.length;
 const readSchemaVersion = (database: DatabaseSync): number =>
   (database.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
 
-// Allowed try/catch (style guide adaptation §1.3): a failed migration must not leave a half-built table.
+// try/catch allowed by style guide §1.3 case (1): a failed migration must not leave a half-built table.
 const runMigration = (database: DatabaseSync, migrationSql: string, resultingVersion: number): void => {
   database.exec('BEGIN');
   try {

@@ -15,7 +15,7 @@ framework, and a learning goal. Where a default rule would block that, the rule 
 
 | Rule | Adaptation | Why |
 |---|---|---|
-| §1.3 No `try/catch` in low-level functions | **Allowed for transactions only:** `BEGIN` … `COMMIT`, and on error `ROLLBACK` then **rethrow**. Swallowing the error is still a BLOCK. | Undoing a half-finished write can only happen where the transaction lives. |
+| §1.3 No `try/catch` in low-level functions | **Allowed in three cases only:** (1) undo, then rethrow (e.g. `ROLLBACK` a transaction); (2) add context, then rethrow with `cause` (`throw new Error('Migration 3 failed', { cause: error })`); (3) turn one **specific, expected** failure of untrusted input into a value (`null`, a rejected result), letting every other error through. **Boundaries** (message handler, HTTP endpoint, startup, reconnect loop) catch, log the cause and keep running. Prefer `try/finally` (no catch) for cleanup. **Always a BLOCK:** an empty catch, a catch-all that returns a default, logging and rethrowing at the same level. | A blanket ban forbids rollbacks, error context and input validation; these cases keep the rule's intent: errors are never hidden. |
 | §15.1 No explanatory comments | **"Why" comments are allowed:** a short comment that records a decision, a constraint or a non-obvious reason (`// WAL: survives power loss on the Pi`). Comments that repeat **what** the code does are still a FLAG. A link to `SPEC.md` or an ADR counts as a "why". | Learning project: the reasons are part of what is being learned. |
 | §21.3 Enums, not string literals | **Use string-literal unions** for a set of kinds (`type: 'add' \| 'remove'`), with exhaustive `switch` or `Record<Kind, X>` handling. **Never the `enum` keyword.** | Node's built-in TypeScript support only strips types, and `enum` generates code, so it can't run. The compiler still checks every literal. |
 | §21.2 No indexed-access types | Allowed only to **derive** a union from a single source (`Command['type']`), never to copy a field type. | Keeps one source of truth for the union (§18.1). |
@@ -23,7 +23,7 @@ framework, and a learning goal. Where a default rule would block that, the rule 
 | §20.3, §20.4 (E2E) | **N/A** until there is an E2E suite. | |
 | Checklist item 1 (formatter) | **N/A** until a formatter is chosen; record it here when it is. | No Prettier yet. |
 | Pass B "ticket" | The ticket is the milestone in `docs/roadmap.md`, the rules in the app's `SPEC.md`, and the ADRs in `docs/decisions/`. | No ticket system. |
-| B5 commit format | `Area - imperative summary`. Areas: `Bot`, `Cloud`, `Docs`, `CI`, `Tooling`. Commits before 2026-12-14 predate this rule. | |
+| B5 commit format | Per [git-standard](standards/git-standard.md). Commits before 2026-12-14 predate this rule. | |
 
 Everything not listed applies as written below. Notably: arrow functions only (§1.2), tests beside the code
 they test (§20.1), long informative names (§3.1), user-facing text in a per-domain text file (§5.2).

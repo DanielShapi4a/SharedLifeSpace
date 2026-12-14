@@ -1,5 +1,7 @@
 # Grocery bot: command spec (milestone A1)
 
+> **Status:** Current · **Updated:** 2026-12-14 · **Owner:** Daniel
+
 `parseCommand(text)` reads one chat message and returns a `Command`, or `null` when the message is ordinary
 chat. The bot lives in a family group, so **when in doubt, return `null`**: a missed command is a small
 annoyance, a bot that answers normal conversation is a big one.
@@ -113,7 +115,7 @@ between `applyCommand`'s result and the database: `added` → `addItems`, `remov
 4. **Exact matching:** `removeItems` removes rows whose name is exactly equal. Deciding that `Milk` and `milk`
    are the same item is `applyCommand`'s job, which is why `removed` reports names spelled as on the list.
 5. **All or nothing:** `addItems` and `removeItems` with several names run in one **transaction**
-   (`BEGIN` … `COMMIT`; on error `ROLLBACK` and **rethrow**, the one `try/catch` the style guide allows), so a failure halfway leaves the list unchanged.
+   (`BEGIN` … `COMMIT`; on error `ROLLBACK` and **rethrow**: case (1) of the style guide's §1.3 adaptation), so a failure halfway leaves the list unchanged.
 6. `clearItems` returns how many rows it deleted. (`run()` tells you: look at its `changes` field.)
 
 Useful docs: [node:sqlite](https://nodejs.org/api/sqlite.html) — `prepare`, `all`, `run`, `exec`.
