@@ -8,7 +8,7 @@ serve WhatsApp (A2) and the notifier (A4).
 ```mermaid
 flowchart LR
     WA((WhatsApp)) <--> BAI["messaging/whatsapp<br/>(Baileys)"]
-    FAKE["test/fake-chat"] <--> CORE
+    FAKE["fake-chat script"] <--> CORE
     BAI <--> CORE["domain/<br/>parseCommand → apply → reply"]
     CORE <--> DB[("SQLite")]
     HOME["Home services"] -- "POST /notify + token" --> NOTI["messaging/notifier"]

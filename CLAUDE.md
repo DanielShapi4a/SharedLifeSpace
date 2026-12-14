@@ -44,3 +44,5 @@ Later: Daniel writes the second CI workflow (Docker image build, A3).
 - Backups: 3-2-1, with the off-site copy on the old Pi at a relative's home over Tailscale, plus a monthly
   offline USB drive. Reminders go out through the bot.
 - Every decision gets an ADR in `docs/decisions/`. Every milestone gets a learning-log entry.
+- Code style: `docs/style-guide.md`. Read its **Adaptations** table first; it wins over the default guide in
+  the pr-review skill. Commit subjects: `Area - imperative summary` (Bot, Cloud, Docs, CI, Tooling).

@@ -22,7 +22,7 @@ places is one finding listing every location.
 ## Pass A — conventions
 
 For each item picked, read **every numbered rule** of the style-guide section with the same number
-against each changed file. Cite the rule number in the finding (`§8.3`). A line below adds only how to
+(in its adapted form, if the repo's style guide adapts it) against each changed file. Cite the rule number in the finding (`§8.3`). A line below adds only how to
 find a breach that the rule text alone doesn't say.
 
 1. **Formatting** — the formatter in check mode; NIT only.

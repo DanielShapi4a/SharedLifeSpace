@@ -53,13 +53,15 @@ See [docs/architecture.md](docs/architecture.md), [docs/roadmap.md](docs/roadmap
 apps/
   grocery-bot/        TypeScript + SQLite WhatsApp bot
     src/domain/       grocery logic, knows nothing about WhatsApp
+    src/storage/      SQLite (node:sqlite)
     src/messaging/    WhatsApp connection (Baileys) and the notifier endpoint
-    test/             tests that run against a fake chat
+                      (tests sit next to the code: <name>.test.ts)
   home-cloud/         Docker Compose stack (Immich, files service, backups) — from milestone B1
 docs/
   architecture.md
   roadmap.md
   decisions/          one file per architecture decision (ADR)
+  style-guide.md      coding rules, with this repo's adaptations at the top
   learning-log/       what was learned at each milestone
 ```
 

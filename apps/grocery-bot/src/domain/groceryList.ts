@@ -1,10 +1,4 @@
-/**
- * What a command does to the grocery list. Rules: ../../SPEC.md ("List logic").
- * Examples: ../../test/groceryList.test.ts.
- *
- * Pure: takes the current items and a command, returns the new items and a description of what happened
- * (the reply text is built from that later). Never changes the array it receives.
- */
+// Rules: SPEC.md ("List logic"). Pure: returns a new list and never changes the one it receives.
 import type { Command, Lang } from './command.ts';
 
 export type ListResult =
@@ -14,11 +8,13 @@ export type ListResult =
   | { type: 'cleared'; count: number; lang: Lang }
   | { type: 'help'; lang: Lang };
 
-export function applyCommand(
-  items: readonly string[],
-  command: Command,
-): { items: string[]; result: ListResult } {
-  void items;
+export interface AppliedCommand {
+  items: string[];
+  result: ListResult;
+}
+
+export const applyCommand = (currentItems: readonly string[], command: Command): AppliedCommand => {
+  void currentItems;
   void command;
   throw new Error('applyCommand is not implemented yet. See apps/grocery-bot/SPEC.md');
-}
+};

@@ -1,37 +1,28 @@
-/**
- * Reads and writes grocery items in SQLite. Rules: ../../SPEC.md ("Storage").
- * Examples: ../../test/itemStore.test.ts.
- *
- * Every function takes the open database and the chat (WhatsApp group) it works on.
- */
+// Rules: SPEC.md ("Storage"). Every query is scoped to one chat (WhatsApp group).
 import type { DatabaseSync } from 'node:sqlite';
 
-/** Item names for one chat, oldest first. */
-export function getItems(db: DatabaseSync, chatId: string): string[] {
-  void db;
+export const getItems = (database: DatabaseSync, chatId: string): string[] => {
+  void database;
   void chatId;
   throw new Error('getItems is not implemented yet. See apps/grocery-bot/SPEC.md');
-}
+};
 
-/** Appends items to the end of one chat's list. */
-export function addItems(db: DatabaseSync, chatId: string, names: readonly string[]): void {
-  void db;
+export const addItems = (database: DatabaseSync, chatId: string, itemNames: readonly string[]): void => {
+  void database;
   void chatId;
-  void names;
+  void itemNames;
   throw new Error('addItems is not implemented yet. See apps/grocery-bot/SPEC.md');
-}
+};
 
-/** Removes items whose name matches exactly. Names that aren't there are ignored. */
-export function removeItems(db: DatabaseSync, chatId: string, names: readonly string[]): void {
-  void db;
+export const removeItems = (database: DatabaseSync, chatId: string, itemNames: readonly string[]): void => {
+  void database;
   void chatId;
-  void names;
+  void itemNames;
   throw new Error('removeItems is not implemented yet. See apps/grocery-bot/SPEC.md');
-}
+};
 
-/** Removes all of one chat's items and returns how many were removed. */
-export function clearItems(db: DatabaseSync, chatId: string): number {
-  void db;
+export const clearItems = (database: DatabaseSync, chatId: string): number => {
+  void database;
   void chatId;
   throw new Error('clearItems is not implemented yet. See apps/grocery-bot/SPEC.md');
-}
+};

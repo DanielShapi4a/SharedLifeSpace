@@ -16,7 +16,9 @@ description: >
 **The rules:** the repo's own `docs/style-guide.md` when it exists, otherwise
 [style-guide.md](style-guide.md) beside this file (section numbers = checklist numbers). The repo's
 `CLAUDE.md`, coding-rules file (`.github/copilot-instructions.md`, `CONTRIBUTING.md`) and standards
-docs **win over this file on conflict**. Most code passes the compiler, the formatter and the tests,
+docs **win over this file on conflict**. When the repo's style guide has an **Adaptations** section, read
+it first: an adapted rule is checked in its adapted form, and a rule marked N/A or allowed there is never a
+finding. Most code passes the compiler, the formatter and the tests,
 and the defects that matter look right in the diff — a cache nothing invalidates, a test that cannot
 fail, a key compared on only some of its fields. [harness.md](harness.md) looks outside the changed
 lines for them.
@@ -111,7 +113,8 @@ whose callers are already planned is rated by its impact once they land and mark
 
 - **BLOCK** — `require`, hardcoded user-facing text or secret, `try/catch` in a low-level function,
   needless `class`, inline styles / plain CSS files where the repo uses styled components, `var`, a
-  `function` declaration in JS/TS, an introduced file > 500 or function > 50 lines.
+  `function` declaration in JS/TS, an introduced file > 500 or function > 50 lines — each unless the
+  repo's style guide adapts that rule.
 - **FLAG** — every other broken rule in [checklist.md](checklist.md). **NIT** — formatting only.
 
 **Verdict:** *Changes requested* on any P0–P2, BLOCK or FLAG; *Approve with non-blocking

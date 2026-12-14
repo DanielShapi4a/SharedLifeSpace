@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { parseCommand, type Command } from '../src/domain/command.ts';
+import { parseCommand, type Command } from './command.ts';
 
 type Case = [message: string, expected: Command | null];
 
-function runCases(cases: Case[]) {
+const runCases = (cases: Case[]): void => {
   it.each(cases)('%j', (message, expected) => {
     expect(parseCommand(message)).toEqual(expected);
   });
-}
+};
 
 describe('parseCommand', () => {
   describe('add', () => {

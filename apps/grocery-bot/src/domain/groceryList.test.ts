@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Command } from '../src/domain/command.ts';
-import { applyCommand } from '../src/domain/groceryList.ts';
+import type { Command } from './command.ts';
+import { applyCommand } from './groceryList.ts';
 
 const add = (items: string[], lang: 'he' | 'en' = 'en'): Command => ({ type: 'add', items, lang });
 const remove = (items: string[], lang: 'he' | 'en' = 'en'): Command => ({ type: 'remove', items, lang });
