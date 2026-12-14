@@ -1,0 +1,37 @@
+# Runs the grocery bot's typecheck and tests on every push and pull request that touches it.
+name: grocery-bot
+
+on:
+  push:
+    paths:
+      - 'apps/grocery-bot/**'
+      - '.github/workflows/grocery-bot.yml'
+  pull_request:
+    paths:
+      - 'apps/grocery-bot/**'
+      - '.github/workflows/grocery-bot.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22: oldest Node we support. 26: what the laptop and Pi will run.
+        node: [22, 26]
+    defaults:
+      run:
+        working-directory: apps/grocery-bot
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: apps/grocery-bot/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

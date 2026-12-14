@@ -23,8 +23,13 @@ much as shipping.
 
 ## Learning split (grocery bot)
 
-Daniel writes the core logic (starting with `parseCommand`). The assistant writes the spec, the failing tests
-and reviews. Don't write code Daniel planned to write himself unless he asks.
+Daniel writes the learning code; the assistant writes the spec, the failing tests and reviews, and checks
+privately that the tests are passable before handing them over. Don't write code Daniel planned to write himself
+unless he asks. Always have his next task's spec and tests ready so he never waits.
+
+Daniel's queue (A1): `parseCommand` → `applyCommand` (list logic) → SQLite queries → reply formatting.
+The assistant's part: CI, database setup and table creation, the fake-chat script, hardware research.
+Later: Daniel writes the second CI workflow (Docker image build, A3).
 
 ## Project facts
 

@@ -5,7 +5,7 @@
   "description": "WhatsApp grocery list bot (Hebrew and English) and the house's notifier",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "test": "vitest run",

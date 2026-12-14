@@ -50,3 +50,39 @@ the **longest** wins (so `מחק הכל` is "clear", not "remove הכל").
 - Hebrew "and" as a prefix: `חלב וביצים` → `['חלב', 'ביצים']`. Tricky because many words start with ו
   (וופל, ויטמינים). There is a `todo` test for it.
 - Quantities (`add 2 milk`), duplicates and spelling variants. These belong to the list logic, not the parser.
+
+---
+
+# List logic: `applyCommand(items, command)`
+
+Takes the current list (item names, oldest first) and a `Command`. Returns the new list and a `ListResult`
+describing what happened, so the reply can say "added milk, eggs were already there".
+
+## Rules
+
+1. **Same item:** two names are the same item when they match after trimming, squashing spaces and ignoring
+   upper/lower case. `Milk`, `milk` and ` MILK ` are one item. (Hebrew has no case, so Hebrew compares as is.)
+2. **add:** each item not already on the list is appended at the end, spelled as typed. Items already on the
+   list go to `alreadyOnList` (spelled as the user typed them now) and the list doesn't change for them. If the
+   same item appears twice in one command, it is added once.
+3. **remove:** each item on the list is removed and reported in `removed` **spelled as it was on the list**
+   (`remove MILK` removes and reports `Milk`). Items not on the list go to `notOnList`, spelled as typed.
+4. **list:** the list doesn't change; `items` is a copy of it.
+5. **clear:** the list becomes empty; `count` is how many items were removed.
+6. **help:** the list doesn't change.
+7. **Order** is always kept: oldest item first.
+8. **Pure:** never change the `items` array passed in. Return a new array.
+9. The result's `lang` is the command's `lang`.
+
+## Examples
+
+| Items before | Command | Items after | Result |
+|---|---|---|---|
+| `[]` | add `['חלב', 'ביצים']` | `['חלב', 'ביצים']` | added `['חלב', 'ביצים']`, alreadyOnList `[]` |
+| `['Milk']` | add `['milk', 'eggs']` | `['Milk', 'eggs']` | added `['eggs']`, alreadyOnList `['milk']` |
+| `['Milk', 'eggs']` | remove `['MILK', 'bread']` | `['eggs']` | removed `['Milk']`, notOnList `['bread']` |
+| `['a', 'b', 'c']` | clear | `[]` | cleared, count `3` |
+
+## Out of scope for A1
+
+- Quantities (`2 milk`), "did you mean...?" spelling suggestions, and Hebrew spelling variants (חלב / חלב 3%).
