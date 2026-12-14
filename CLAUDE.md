@@ -10,6 +10,8 @@ much as shipping.
 - Commit as `Daniel Shapira <116350669+DanielShapi4a@users.noreply.github.com>`.
 - **Ask before pushing.** Never push to `main` directly. Work on a feature branch.
 - **One milestone at a time.** Don't start the next milestone's code without approval.
+- **Review every big milestone.** Before calling a milestone done, run the `/code-review` skill on its changes,
+  fix what it finds, and report the result to Daniel.
 - Never commit secrets. `.env` is git-ignored. Keep `.env.example` up to date with names only.
 - Never put real family photos or files in the dev setup. Use sample data.
 - No company-held copies of the data and no paid subscriptions (see ADR 0006).
