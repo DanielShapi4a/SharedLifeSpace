@@ -1,7 +1,6 @@
 # 0004. Home cloud: Immich for photos, own code for the rest
 
-- **Status:** Accepted
-- **Date:** 2026-12-12
+> **Status:** Accepted (2026-12-12) · **Owner:** Daniel
 
 ## Context
 

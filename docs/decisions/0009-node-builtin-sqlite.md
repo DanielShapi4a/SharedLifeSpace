@@ -1,7 +1,6 @@
 # 0009. Use Node's built-in SQLite (`node:sqlite`)
 
-- **Status:** Accepted
-- **Date:** 2026-12-14
+> **Status:** Accepted (2026-12-14) · **Owner:** Daniel
 
 ## Context
 

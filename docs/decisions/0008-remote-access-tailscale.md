@@ -1,7 +1,6 @@
 # 0008. Remote access through Tailscale, no open router ports
 
-- **Status:** Accepted
-- **Date:** 2026-12-12
+> **Status:** Accepted (2026-12-12) · **Owner:** Daniel
 
 ## Context
 

@@ -1,7 +1,6 @@
 # 0002. WhatsApp via Baileys on a spare phone number
 
-- **Status:** Accepted
-- **Date:** 2026-12-12
+> **Status:** Accepted (2026-12-12) · **Owner:** Daniel
 
 ## Context
 

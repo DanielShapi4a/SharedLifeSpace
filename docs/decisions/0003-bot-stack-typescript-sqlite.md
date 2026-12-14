@@ -1,7 +1,6 @@
 # 0003. Bot stack: TypeScript and SQLite, no framework
 
-- **Status:** Accepted
-- **Date:** 2026-12-12
+> **Status:** Accepted (2026-12-12) · **Owner:** Daniel
 
 ## Context
 

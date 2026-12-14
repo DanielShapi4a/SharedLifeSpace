@@ -1,6 +1,6 @@
 # Milestone 0: planning and repo setup
 
-**Date:** 2026-12-12
+> **Status:** Current · **Updated:** 2026-12-14 · **Owner:** Daniel
 
 ## What we did
 

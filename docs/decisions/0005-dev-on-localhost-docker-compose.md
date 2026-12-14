@@ -1,7 +1,6 @@
 # 0005. Develop on localhost with Docker Compose; same compose file in production
 
-- **Status:** Accepted
-- **Date:** 2026-12-12
+> **Status:** Accepted (2026-12-12) · **Owner:** Daniel
 
 ## Context
 

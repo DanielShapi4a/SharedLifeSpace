@@ -1,5 +1,7 @@
 # Grocery bot
 
+> **Status:** Current · **Updated:** 2026-12-14 · **Owner:** Daniel
+
 WhatsApp grocery list for the family group, in Hebrew and English. Later it also delivers alerts from the home
 server (ADR 0007).
 

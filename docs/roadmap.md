@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Status:** Current · **Updated:** 2026-12-14 · **Owner:** Daniel
+
 Two independent tracks. Each milestone ends with working, tested software, a learning-log entry, and Daniel's
 approval before the next one starts.
 

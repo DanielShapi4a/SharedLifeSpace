@@ -1,6 +1,8 @@
 # Research: ways to connect the bot to WhatsApp
 
-**Date:** 2026-12-12 · Feeds [ADR 0002](../decisions/0002-whatsapp-via-baileys.md)
+> **Status:** Current · **Updated:** 2026-12-14 · **Owner:** Daniel
+
+Feeds [ADR 0002](../decisions/0002-whatsapp-via-baileys.md).
 
 Need: a bot that reads and writes in an existing two-person family group, runs on a 1 GB Raspberry Pi, costs
 nothing per month, and is written in TypeScript (ADR 0003).

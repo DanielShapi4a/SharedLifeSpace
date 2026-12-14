@@ -1,5 +1,7 @@
 # Architecture
 
+> **Status:** Current · **Updated:** 2026-12-14 · **Owner:** Daniel
+
 ## Grocery bot
 
 The core logic doesn't know WhatsApp exists. That keeps it testable with a fake chat (A1) and lets the same code

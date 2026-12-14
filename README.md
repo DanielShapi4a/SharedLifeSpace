@@ -1,5 +1,7 @@
 # SharedLifeSpace
 
+> **Status:** Current · **Updated:** 2026-12-14 · **Owner:** Daniel
+
 Two self-hosted projects for one household, in one repository:
 
 1. **Grocery bot**: a WhatsApp bot for a shared grocery list, in Hebrew and English. It's also the house's

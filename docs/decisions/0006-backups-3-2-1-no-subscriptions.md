@@ -1,7 +1,6 @@
 # 0006. Backups: 3-2-1 with no company and no subscription
 
-- **Status:** Accepted
-- **Date:** 2026-12-12
+> **Status:** Accepted (2026-12-12) · **Owner:** Daniel
 
 ## Context
 

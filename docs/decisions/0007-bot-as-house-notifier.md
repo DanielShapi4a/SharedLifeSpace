@@ -1,7 +1,6 @@
 # 0007. The grocery bot is the house's notifier
 
-- **Status:** Accepted
-- **Date:** 2026-12-12
+> **Status:** Accepted (2026-12-12) · **Owner:** Daniel
 
 ## Context
 
