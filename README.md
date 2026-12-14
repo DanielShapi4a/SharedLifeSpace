@@ -56,6 +56,7 @@ apps/
   grocery-bot/        TypeScript + SQLite WhatsApp bot
     src/domain/       grocery logic, knows nothing about WhatsApp
     src/storage/      SQLite (node:sqlite)
+    src/app/          handleMessage: the one path every message takes
     src/messaging/    WhatsApp connection (Baileys) and the notifier endpoint
                       (tests sit next to the code: <name>.test.ts)
   home-cloud/         Docker Compose stack (Immich, files service, backups) — from milestone B1

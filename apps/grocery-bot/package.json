@@ -8,6 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "chat": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/fakeChat.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc"
