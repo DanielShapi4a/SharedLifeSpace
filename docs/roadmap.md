@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Status:** Current · **Updated:** 2026-12-14 · **Owner:** Daniel
+> **Status:** Current · **Updated:** 2026-12-15 · **Owner:** Daniel
 
 Two independent tracks. Each milestone ends with working, tested software, a learning-log entry, and Daniel's
 approval before the next one starts.
@@ -46,6 +46,7 @@ Google One is cancelled only after B2's restore test passes.
 
 ## Open items
 
-- Home-cloud hardware: mini PC (x86) or Pi 5, 8–16 GB RAM. Needed before B0.
+- Home-cloud hardware: decided in [ADR 0010](decisions/0010-home-cloud-server-staged-diy-nas.md) (DIY NAS, built in
+  stages). Still open: the size of the existing 1.5 TB drive (2.5" or 3.5"). Needed before B0.
 - Exact model of the current Pi (3B / 3B+ / 4). Needed before A3.
 - Router admin access check. Needed before B0.

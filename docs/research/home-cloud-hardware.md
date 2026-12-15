@@ -1,8 +1,9 @@
 # Research: home-cloud server hardware (long term, with the AI assistant)
 
-> **Status:** Draft · **Updated:** 2026-12-15 · **Owner:** Daniel
+> **Status:** Current · **Updated:** 2026-12-15 · **Owner:** Daniel
 
-Feeds milestone B0 and a future ADR. Draft until Daniel picks an option.
+Feeds milestone B0. **Decision:** Path 2, build option C in stages. Recorded in
+[ADR 0010](../decisions/0010-home-cloud-server-staged-diy-nas.md).
 
 ## Requirements (Daniel, 2026-12-15)
 
